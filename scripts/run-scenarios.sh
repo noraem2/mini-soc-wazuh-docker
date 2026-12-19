@@ -17,12 +17,14 @@ done
 SH
 
 echo "2/3 FIM: cambio en /opt/lab/config/app.conf"
+# shellcheck disable=SC2016  # se expande dentro del contenedor
 compose exec -T lab-endpoint sh -c '
   sha256sum /opt/lab/config/app.conf
   echo "modo=modificado-$(date +%s)" > /opt/lab/config/app.conf
   sha256sum /opt/lab/config/app.conf'
 
 echo "3/3 Demonios: se detiene crond y se vuelve a arrancar"
+# shellcheck disable=SC2016  # se expande dentro del contenedor
 compose exec -T lab-endpoint sh -c '
   runs() { grep -c "Starting command .lab-daemons" /var/ossec/logs/ossec.log; }
   pkill -x crond
