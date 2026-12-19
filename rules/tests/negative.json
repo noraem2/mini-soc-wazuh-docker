@@ -1,0 +1,9 @@
+{
+  "event": {"action": "scheduled-task-executed", "kind": "event"},
+  "process": {
+    "name": "check-daemons.sh",
+    "exit_code": 0,
+    "io": {"text": ["lab-daemon crond active", "lab-daemon sshd active", "lab-daemon rsyslogd active"]}
+  },
+  "wazuh": {"agent": {"name": "lab-endpoint"}}
+}

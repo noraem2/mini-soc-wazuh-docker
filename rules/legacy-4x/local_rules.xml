@@ -1,0 +1,11 @@
+<!-- Equivalente aproximado para Wazuh 4.x, solo como comparación.
+     Wazuh 5.0 no carga reglas XML y este archivo no se ha ejecutado. -->
+<group name="local,lab-daemons,">
+  <rule id="100100" level="10">
+    <match>lab-daemon crond inactive</match>
+    <description>Lab: cron detenido</description>
+    <mitre>
+      <id>T1489</id>
+    </mitre>
+  </rule>
+</group>
