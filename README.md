@@ -41,6 +41,24 @@ Salida real de `scripts/show_findings.py` tras tres ejecuciones de los escenario
 
 El contenedor no usa `systemd`: el estado de los demonios se obtiene comprobando sus procesos. Wazuh clasifica además como T1046 las conexiones SSH que se cierran antes de autenticarse.
 
+## Capturas del panel
+
+**Agente `lab-endpoint` activo**
+
+![Resumen de agentes de Wazuh con lab-endpoint activo](docs/screenshots/01-agente-activo.png)
+
+**Fallos de autenticación SSH (T1110)**
+
+![Threat Hunting con los intentos fallidos de autenticación en lab-endpoint](docs/screenshots/02-ssh-t1110.png)
+
+**Cambio de `app.conf` con su SHA-256**
+
+![Detalle del finding de FIM con los hashes de app.conf](docs/screenshots/03-fim-sha256.png)
+
+**Regla Sigma propia: parada de `crond`, nivel `high`**
+
+![Threat Hunting con el finding Lab - cron detenido en primer lugar](docs/screenshots/04-regla-sigma-cron.png)
+
 ## La regla: Sigma, no XML
 
 Wazuh 5.0 ya no carga reglas XML. Las reglas se escriben en formato Sigma, las evalúa el indexer y pasan por tres espacios: Draft, Test y Custom.
@@ -116,3 +134,7 @@ Los *findings* pueden tardar un par de minutos en aparecer. El panel está en `h
 - Los scripts no muestran contraseñas ni tokens, ni los pasan como argumentos.
 - El token de alta del agente sirve una sola vez y caduca en una hora.
 - El equipo de pruebas admite SSH con contraseña a propósito. No publiques sus puertos ni uses esta configuración en producción.
+
+## Licencia
+
+[MIT](LICENSE) © 2026 Nora El Moussaoui
