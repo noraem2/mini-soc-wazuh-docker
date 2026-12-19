@@ -1,0 +1,36 @@
+# Regla Sigma para Wazuh 5.0. La despliega scripts/deploy_rule.py.
+enabled: true
+status: experimental
+level: high
+
+metadata:
+  title: "Lab - cron detenido en {{ wazuh.agent.name }}"
+  author: "Nora El Moussaoui"
+  description: "El demonio crond no está en ejecución. Puede ser una avería o un intento de frenar tareas programadas de seguridad."
+  references:
+    - "https://attack.mitre.org/techniques/T1489/"
+
+logsource:
+  product: lab-daemons      # debe coincidir con el título de la integración
+  service: crond
+
+detection:
+  condition: selection
+  selection:
+    process.name: check-daemons.sh
+    process.io.text: "lab-daemon crond inactive"
+
+mitre:
+  tactic:
+    id: ["TA0040"]
+    name: ["Impact"]
+  technique:
+    id: ["T1489"]
+    name: ["Service Stop"]
+
+tags:
+  - attack.impact
+  - attack.t1489
+
+falsepositives:
+  - "Mantenimiento planificado o reinicio del servicio"
