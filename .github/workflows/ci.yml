@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt ruff
+      - run: ruff check scripts
+      - run: shellcheck scripts/*.sh lab/*.sh
+      - name: Validar YAML, JSON y XML
+        run: |
+          python - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET, yaml
+          for p in [*pathlib.Path("rules").glob("*.yml"), pathlib.Path("deploy/config.yml")]:
+              yaml.safe_load(p.read_text())
+          for p in pathlib.Path("rules/tests").glob("*.json"):
+              json.loads(p.read_text())
+          ET.parse("rules/legacy-4x/local_rules.xml")
+          ET.parse("lab/ossec-lab.conf")
+          PY
+      - name: Validar Compose
+        run: |
+          touch /tmp/agent.env
+          LAB_SECRETS_DIR=/tmp docker compose -f lab/docker-compose.yml config --quiet
+      - name: Comprobar que no hay secretos
+        run: |
+          ! git ls-files | grep -E '\.(env|pem|key|crt|p12)$'
+          ! git grep -nIE 'eyJ[A-Za-z0-9_-]{20,}|BEGIN [A-Z ]*PRIVATE KEY|_PASSWORD=[A-Za-z0-9]'
