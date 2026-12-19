@@ -1,0 +1,29 @@
+name: wazuh-lab
+services:
+  lab-endpoint:
+    build: .
+    image: wazuh-lab-endpoint:5.0.0
+    hostname: lab-endpoint
+    restart: unless-stopped
+    # Contiene WAZUH_ENROLLMENT_TOKEN. Lo crea scripts/mint-agent-token.sh fuera del repo.
+    env_file: ${LAB_SECRETS_DIR:?define LAB_SECRETS_DIR}/agent.env
+    environment:
+      WAZUH_AGENT_NAME: lab-endpoint
+    volumes:
+      - agent_etc:/var/ossec/etc
+    networks: [wazuh]
+
+  # Origen de los intentos SSH. Sin agente ni puertos publicados.
+  ssh-client:
+    image: wazuh-lab-endpoint:5.0.0
+    profiles: [scenarios]
+    entrypoint: ["/bin/bash"]
+    networks: [wazuh]
+
+volumes:
+  agent_etc:
+
+networks:
+  wazuh:
+    name: single-node_default
+    external: true

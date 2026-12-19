@@ -1,0 +1,8 @@
+# Laboratorio local: ningún puerto accesible desde la red.
+services:
+  wazuh.manager:
+    ports: !override
+      - "127.0.0.1:55000:55000"
+  wazuh.dashboard:
+    ports: !override
+      - "127.0.0.1:443:443"
