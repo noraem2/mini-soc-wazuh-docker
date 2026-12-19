@@ -1,0 +1,19 @@
+# Secretos: viven fuera del repo, en LAB_SECRETS_DIR
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.crt
+*.csr
+*.srl
+credentials/
+certs/
+wazuh-ca/
+wazuh-certificates/
+
+__pycache__/
+.venv/
+*.log
+tasks/
+GUIA_DEFENSA_LOCAL.md
